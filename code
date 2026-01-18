@@ -1,0 +1,70 @@
+package main
+
+import (
+    "fmt"
+    "math"
+)
+
+func calculate(a, b float64, operation string) (float64, error) {
+    switch operation {
+    case "1":
+        return a + b, nil
+    case "2":
+        return a - b, nil
+    case "3":
+        return a * b, nil
+    case "4":
+        if b == 0 {
+            return 0, fmt.Errorf("деление на ноль")
+        }
+        return a / b, nil
+    case "5":
+        return math.Pow(a, b), nil
+    default:
+        return 0, fmt.Errorf("неверная операция")
+    }
+}
+
+func printMenu() {
+    fmt.Println("===== Калькулятор =====")
+    fmt.Println("1. Сложение")
+    fmt.Println("2. Вычитание")
+    fmt.Println("3. Умножение")
+    fmt.Println("4. Деление")
+    fmt.Println("5. Возведение в степень")
+    fmt.Println("0. Выход")
+    fmt.Print("Выберите операцию: ")
+}
+
+func main() {
+    for {
+        printMenu()
+        
+        var choice string
+        fmt.Scan(&choice)
+
+        if choice == "0" {
+            fmt.Println("До свидания!")
+            break
+        }
+
+        if choice < "1" || choice > "5" {
+            fmt.Println("Неверный выбор!")
+            continue
+        }
+
+        var a, b float64
+        fmt.Print("Введите первое число: ")
+        fmt.Scan(&a)
+        fmt.Print("Введите второе число: ")
+        fmt.Scan(&b)
+
+        result, err := calculate(a, b, choice)
+        if err != nil {
+            fmt.Println("Ошибка:", err)
+            continue
+        }
+
+        fmt.Printf("Результат: %.2f\n", result)
+    }
+}
